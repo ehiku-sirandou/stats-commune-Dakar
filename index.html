@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Interactive - Région de Dakar</title>
+    <meta name="description"
+        content="Carte interactive des communes de la région de Dakar avec les statistiques des jeunes élus">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h1>Région de Dakar</h1>
+                </div>
+                <p class="subtitle">Données Jeunes Élus - Carte Interactive</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Rechercher une commune..."
+                        oninput="searchCommunes(this.value)">
+                    <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Map Container (Center) -->
+            <div class="map-section">
+                <div class="map-wrapper" id="map-wrapper">
+                    <!-- Map will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Communes List (Side) -->
+            <aside class="communes-panel" id="communes-panel">
+                <div class="panel-header">
+                    <h3 id="communes-title">Sélectionnez un département</h3>
+                    <span class="communes-count" id="communes-count"></span>
+                </div>
+                <div class="communes-list" id="communes-list">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <p>Cliquez sur un département ou utilisez la recherche</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Stats Panel (Right) -->
+            <aside class="stats-panel" id="stats-panel">
+                <div class="stats-header">
+                    <h2 id="stats-title">Région de Dakar</h2>
+                    <p id="stats-subtitle">Vue d'ensemble</p>
+                </div>
+                <div class="stats-content" id="stats-content">
+                    <!-- Stats will be rendered here -->
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
